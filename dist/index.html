@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USD viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="viewer-header">
+      <h1>USD <span>viewer</span></h1>
+      <section class="lighting" aria-label="Lighting">
+        <h2>Lighting</h2>
+        <div class="environments" aria-label="Lighting preset">
+          <button class="environment" data-env="studio" aria-pressed="true">
+            <span class="env-swatch studio"></span><span>Studio<small>Clean &amp; neutral</small></span><i></i>
+          </button>
+          <button class="environment" data-env="neon" aria-pressed="false">
+            <span class="env-swatch neon"></span><span>Neon arcade<small>Violet &amp; cyan</small></span><i></i>
+          </button>
+          <button class="environment" data-env="sunset" aria-pressed="false">
+            <span class="env-swatch sunset"></span><span>Golden hour<small>Warm &amp; cinematic</small></span><i></i>
+          </button>
+        </div>
+        <button id="reset">Reset workspace</button>
+      </section>
+    </header>
+    <div class="workspace">
+      <section class="viewport" aria-label="Model preview">
+        <canvas id="viewport" aria-label="Interactive 3D model"></canvas>
+        <div class="view-head" id="model-name">No model loaded</div>
+        <div class="view-tools">
+          <button id="rotate" aria-pressed="false">Auto-rotate</button>
+          <button id="frame">Reset camera</button>
+        </div>
+        <p class="view-foot">Drag to orbit · Scroll or pinch to zoom</p>
+      </section>
+      <aside>
+        <section class="panel">
+          <h2>Model</h2>
+          <button class="drop-zone" id="browse">
+            <strong>Drop a model here</strong><span>or browse files</span>
+          </button>
+          <input id="files" type="file" multiple hidden>
+          <p>USDA or text-format USD. Select its textures too, or drop the folder.</p>
+          <p id="status" role="status"></p>
+        </section>
+        <section class="panel">
+          <h2>Exposure</h2>
+          <label class="exposure">
+            <output id="exposure-value">100%</output>
+            <input id="exposure" aria-label="Exposure" type="range" min="0.2" max="3" step="0.01" value="1" aria-valuetext="100%">
+          </label>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="usda.js" defer></script>
+  <script src="viewer.js" defer></script>
+</body>
+</html>
